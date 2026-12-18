@@ -1,0 +1,35 @@
+name: Build & Export Melon Voice ONNX Recognition Model
+
+on:
+  push:
+    paths:
+      - "ml/**"
+      - ".github/workflows/build-model.yml"
+  workflow_dispatch:
+
+jobs:
+  export-onnx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyTorch CPU & ONNX Runtime
+        run: |
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir onnx onnxruntime
+
+      - name: Export & Verify melon_phoneme_ctc.onnx
+        run: python ml/melon_voice_model.py --export-base --out dist/models
+
+      - name: Upload ONNX Recognition Model Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: melon-voice-onnx-model
+          path: dist/models/*
+          retention-days: 30
