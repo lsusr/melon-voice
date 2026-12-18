@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.2",
+  "presets": [
+    {
+      "id": "preset-voice-id-core",
+      "title": "1. Voice ID & Acoustic Robustness",
+      "languageId": "id-ID",
+      "bcp47Tag": "id-ID",
+      "goal": "Locks your personalized speaker embedding across normal, fast, quiet, and bilingual speech so background voices are rejected.",
+      "updatesSpeakerId": true,
+      "updatesDtwPrototypes": false,
+      "updatesAdapterModel": true,
+      "prompts": [
+        {
+          "id": "vid-1",
+          "promptText": "Halo, saya sedang melatih pengenalan suara pribadi di perangkat Android ini.",
+          "targetIpa": "h a l o s a j a s ə d a ŋ m ə l a t i h p ə ŋ ə n a l a n s u a r a",
+          "speakingStyle": "Normal conversational pace",
+          "targetTokens": ["melatih", "pengenalan", "pribadi"]
+        },
+        {
+          "id": "vid-2",
+          "promptText": "Satu dua tiga empat lima enam tujuh delapan sembilan sepuluh nol.",
+          "targetIpa": "s a t u d u a t i g a ə m p a t l i m a",
+          "speakingStyle": "Fast cadence",
+          "targetTokens": []
+        },
+        {
+          "id": "vid-3",
+          "promptText": "Suara pelan dan santai di ruangan tenang tanpa berteriak.",
+          "targetIpa": "s u a r a p ə l a n d a n s a n t a i",
+          "speakingStyle": "Quiet / low volume",
+          "targetTokens": []
+        },
+        {
+          "id": "vid-4",
+          "promptText": "Today I am testing offline speech recognition and personalized speaker verification.",
+          "targetIpa": "t u d e i a i a m t e s t i ŋ o f l a i n s p i tʃ",
+          "speakingStyle": "Natural English tone",
+          "targetTokens": ["offline", "recognition", "verification"]
+        },
+        {
+          "id": "vid-5",
+          "promptText": "Catatan cepat: buka jadwal besok pagi jam tujuh nol nol WIB.",
+          "targetIpa": "tʃ a t a t a n tʃ ə p a t b u k a dʒ a d w a l",
+          "speakingStyle": "Dictation style",
+          "targetTokens": ["catatan", "jadwal"]
+        }
+      ]
+    },
+    {
+      "id": "preset-id-phonemes",
+      "title": "2. Bahasa Indonesia Phoneme Coverage",
+      "languageId": "id-ID",
+      "bcp47Tag": "id-ID",
+      "goal": "Calibrates Indonesian nasals (ng, ny), glottal stop (k'), trilled r, sy/kh fricatives, and vowel contrasts.",
+      "updatesSpeakerId": true,
+      "updatesDtwPrototypes": true,
+      "updatesAdapterModel": true,
+      "prompts": [
+        {
+          "id": "id-1",
+          "promptText": "Angin dingin menggoyang nyiur dan menyanyi nyaring.",
+          "targetIpa": "a ŋ i n d i ŋ i n m ə ŋ g o j a ŋ ɲ i u r d a n m ə ɲ a ɲ i ɲ a r i ŋ",
+          "speakingStyle": "Emphasize ng (/ŋ/) and ny (/ɲ/)",
+          "targetTokens": ["angin", "menggoyang", "nyiur", "menyanyi", "nyaring"]
+        },
+        {
+          "id": "id-2",
+          "promptText": "Bapak tidak duduk tegak di dekat pokok rakyat.",
+          "targetIpa": "b a p a ʔ t i d a ʔ d u d u ʔ t ə g a ʔ d i d ə k a t p o k o ʔ r a ʔ j a t",
+          "speakingStyle": "Natural Indonesian final glottal stop (/ʔ/)",
+          "targetTokens": ["bapak", "tidak", "rakyat"]
+        },
+        {
+          "id": "id-3",
+          "promptText": "Syarat khusus khasiat masyarakat sangat nyata.",
+          "targetIpa": "ʃ a r a t x u s u s x a s i a t m a ʃ a r a k a t s a ŋ a t ɲ a t a",
+          "speakingStyle": "Clear sy (/ʃ/) and kh (/x/)",
+          "targetTokens": ["syarat", "khusus", "khasiat", "masyarakat"]
+        },
+        {
+          "id": "id-4",
+          "promptText": "Rara lari lurus melewati lorong rumah biru baru.",
+          "targetIpa": "r a r a l a r i l u r u s m ə l e w a t i l o r o ŋ r u m a h",
+          "speakingStyle": "Clear r (/r/) vs l (/l/) contrast",
+          "targetTokens": ["lurus", "lorong"]
+        },
+        {
+          "id": "id-5",
+          "promptText": "Fakta fisik fase aktif positif dan negatif efektif.",
+          "targetIpa": "f a k t a f i s i k f a s e a k t i f p o s i t i f",
+          "speakingStyle": "Clear f (/f/) vs p (/p/) contrast",
+          "targetTokens": ["fakta", "fisik", "aktif", "positif", "efektif"]
+        }
+      ]
+    },
+    {
+      "id": "preset-en-adaptive",
+      "title": "3. English Accent & Fricative Calibration",
+      "languageId": "en-US",
+      "bcp47Tag": "en-US",
+      "goal": "Trains confusion weights for dental fricatives (th/dh), f/v/p contrasts, and sh/ch/j clusters.",
+      "updatesSpeakerId": true,
+      "updatesDtwPrototypes": true,
+      "updatesAdapterModel": true,
+      "prompts": [
+        {
+          "id": "en-1",
+          "promptText": "Think through three thousand thin pathways.",
+          "targetIpa": "θ i ŋ k θ r u θ r i θ a u z ə n d θ i n",
+          "speakingStyle": "Natural accent (trains /θ/ adaptation)",
+          "targetTokens": ["think", "through", "three", "thousand", "pathways"]
+        },
+        {
+          "id": "en-2",
+          "promptText": "This weather makes them breathe smoothly together.",
+          "targetIpa": "ð i s w e ð ə r m e i k s ð ə m b r i ð",
+          "speakingStyle": "Natural accent (trains /ð/ adaptation)",
+          "targetTokens": ["weather", "breathe", "smoothly", "together"]
+        },
+        {
+          "id": "en-3",
+          "promptText": "Five very fast vehicles verify fresh coffee flavors.",
+          "targetIpa": "f a i v v e r i f a s t v i h i k ə l z",
+          "speakingStyle": "Clear f (/f/) vs v (/v/)",
+          "targetTokens": ["verify", "vehicles", "flavors"]
+        },
+        {
+          "id": "en-4",
+          "promptText": "She checks fresh charts and adjusts each digital bridge.",
+          "targetIpa": "ʃ i tʃ e k s f r e ʃ tʃ a r t s dʒ",
+          "speakingStyle": "Clear sh (/ʃ/), ch (/tʃ/), j (/dʒ/)",
+          "targetTokens": ["charts", "adjusts", "digital", "bridge"]
+        }
+      ]
+    },
+    {
+      "id": "preset-jv-retroflex",
+      "title": "4. Javanese Retroflex & Code-Switch",
+      "languageId": "jv-ID",
+      "bcp47Tag": "jv-ID",
+      "goal": "Separates Javanese retroflex th (/ʈ/) & dh (/ɖ/) from dental t/d and captures open-mid /ɔ/ vowels.",
+      "updatesSpeakerId": true,
+      "updatesDtwPrototypes": true,
+      "updatesAdapterModel": true,
+      "prompts": [
+        {
+          "id": "jv-1",
+          "promptText": "Dhadha dhahar dhuwit dudu dadi dalan.",
+          "targetIpa": "ɖ a ɖ a ɖ a h a r ɖ u w i t d u d u d a d i d a l a n",
+          "speakingStyle": "Contrast dh (/ɖ/) vs d (/d/)",
+          "targetTokens": ["dhadha", "dhahar", "dhuwit", "dudu", "dadi"]
+        },
+        {
+          "id": "jv-2",
+          "promptText": "Thuthuk bathuk kethoprak tutup watu telu.",
+          "targetIpa": "ʈ u ʈ u k b a ʈ u k k ə ʈ o p r a k t u t u p w a t u",
+          "speakingStyle": "Contrast th (/ʈ/) vs t (/t/)",
+          "targetTokens": ["thuthuk", "bathuk", "kethoprak", "tutup"]
+        },
+        {
+          "id": "jv-3",
+          "promptText": "Sapa sing ana nang kana lara mata dina iki.",
+          "targetIpa": "s ɔ p ɔ s i ŋ ɔ n ɔ n a ŋ k ɔ n ɔ l ɔ r ɔ m ɔ t ɔ",
+          "speakingStyle": "Natural Javanese /ɔ/ vowel pronunciation",
+          "targetTokens": ["sapa", "kana", "lara", "dina"]
+        },
+        {
+          "id": "jv-4",
+          "promptText": "Engko sore aku ngecek jadwal shift karo review materi maneh.",
+          "targetIpa": "ə ŋ k o s o r e a k u ŋ ə tʃ e k dʒ a d w a l",
+          "speakingStyle": "Natural JV-ID-EN code-switching",
+          "targetTokens": ["engko", "ngecek", "jadwal", "maneh"]
+        }
+      ]
+    },
+    {
+      "id": "preset-clinical-id-en",
+      "title": "5. Clinical & Medical Dictation (ID-EN)",
+      "languageId": "id-ID",
+      "bcp47Tag": "id-ID",
+      "goal": "Boosts medical terminology, anatomical findings, and bilingual drug/exam vocabulary into hotwords and acoustic prototypes.",
+      "updatesSpeakerId": false,
+      "updatesDtwPrototypes": true,
+      "updatesAdapterModel": true,
+      "prompts": [
+        {
+          "id": "med-1",
+          "promptText": "Pasien datang dengan nyeri abdomen akut curiga apendisitis atau intususepsi.",
+          "targetIpa": "a p e n d i s i t i s i n t u s u s e p s i",
+          "speakingStyle": "Clinical case presentation pace",
+          "targetTokens": ["abdomen", "apendisitis", "intususepsi"]
+        },
+        {
+          "id": "med-2",
+          "promptText": "Pemeriksaan paru ditemukan ronkhi basah halus dan wheezing ekspirasi.",
+          "targetIpa": "r o ŋ k i b a s a h h a l u s w i z i ŋ",
+          "speakingStyle": "Physical exam dictation",
+          "targetTokens": ["ronkhi", "wheezing", "ekspirasi"]
+        },
+        {
+          "id": "med-3",
+          "promptText": "Laboratorium menunjukkan hipokalemia hiponatremia dan peningkatan bilirubin direk.",
+          "targetIpa": "h i p o k a l e m i a h i p o n a t r e m i a b i l i r u b i n",
+          "speakingStyle": "Lab summary pace",
+          "targetTokens": ["hipokalemia", "hiponatremia", "bilirubin"]
+        },
+        {
+          "id": "med-4",
+          "promptText": "Diagnosis banding kolangitis akut kolesistitis dan pankreatitis akut.",
+          "targetIpa": "k o l a ŋ i t i s k o l e s i s t i t i s p a ŋ k r e a t i t i s",
+          "speakingStyle": "Differential diagnosis pace",
+          "targetTokens": ["kolangitis", "kolesistitis", "pankreatitis"]
+        },
+        {
+          "id": "med-5",
+          "promptText": "Terapi awal rehidrasi cairan kristaloid ceftriaxone intravena dan parasetamol.",
+          "targetIpa": "r e h i d r a s i k r i s t a l o i d s e f t r i a k s o n",
+          "speakingStyle": "Treatment plan dictation",
+          "targetTokens": ["rehidrasi", "kristaloid", "ceftriaxone", "parasetamol"]
+        }
+      ]
+    },
+    {
+      "id": "preset-new-lang-bootstrap",
+      "title": "6. New Language / Unseen Phoneme Bootstrapper",
+      "languageId": "custom-new-lang",
+      "bcp47Tag": "id-ID",
+      "goal": "Editable template for teaching any brand-new language, regional dialect, tone, or unseen phoneme (3-shot acoustic prototype + adapter training).",
+      "updatesSpeakerId": false,
+      "updatesDtwPrototypes": true,
+      "updatesAdapterModel": true,
+      "prompts": [
+        {
+          "id": "nl-1",
+          "promptText": "[Replace with Word/Phrase 1 containing New Consonant]",
+          "targetIpa": "ʈ a",
+          "speakingStyle": "Speak 2-3x clearly",
+          "targetTokens": [],
+          "isEditableTemplate": true
+        },
+        {
+          "id": "nl-2",
+          "promptText": "[Replace with Minimal Pair Contrast for New Consonant]",
+          "targetIpa": "t a",
+          "speakingStyle": "Speak 2-3x clearly",
+          "targetTokens": [],
+          "isEditableTemplate": true
+        },
+        {
+          "id": "nl-3",
+          "promptText": "[Replace with Word/Phrase containing New Vowel or Tone]",
+          "targetIpa": "ɔ",
+          "speakingStyle": "Hold vowel/tone clearly",
+          "targetTokens": [],
+          "isEditableTemplate": true
+        },
+        {
+          "id": "nl-4",
+          "promptText": "[Replace with Greeting / Common Daily Phrase]",
+          "targetIpa": "h a l o",
+          "speakingStyle": "Natural daily pace",
+          "targetTokens": [],
+          "isEditableTemplate": true
+        },
+        {
+          "id": "nl-5",
+          "promptText": "[Replace with Custom Command or Unseen Sound]",
+          "targetIpa": "ʔ",
+          "speakingStyle": "Clear isolated articulation",
+          "targetTokens": [],
+          "isEditableTemplate": true
+        }
+      ]
+    }
+  ]
+}

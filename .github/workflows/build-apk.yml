@@ -1,0 +1,47 @@
+name: Build Melon Voice Android APK
+
+on:
+  push:
+    branches: [ "main", "feat/**" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Export melon_phoneme_ctc.onnx into APK assets
+        run: |
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir onnx onnxruntime
+          python ml/melon_voice_model.py --export-base --out app/src/main/assets/models
+
+      - name: Assemble Debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload Melon Voice Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: melon-voice-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 30
