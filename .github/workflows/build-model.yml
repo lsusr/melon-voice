@@ -22,7 +22,7 @@ jobs:
       - name: Install PyTorch CPU & ONNX Runtime
         run: |
           pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --no-cache-dir onnx onnxruntime
+          pip install --no-cache-dir onnx onnxruntime onnxscript
 
       - name: Export & Verify melon_phoneme_ctc.onnx
         run: python ml/melon_voice_model.py --export-base --out dist/models

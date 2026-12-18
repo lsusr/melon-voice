@@ -33,7 +33,7 @@ jobs:
       - name: Export melon_phoneme_ctc.onnx into APK assets
         run: |
           pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --no-cache-dir onnx onnxruntime
+          pip install --no-cache-dir onnx onnxruntime onnxscript
           python ml/melon_voice_model.py --export-base --out app/src/main/assets/models
 
       - name: Assemble Debug APK
