@@ -7,6 +7,9 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,3 +48,21 @@ jobs:
           name: melon-voice-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
+
+      - name: Publish APK as a GitHub Release (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION_NAME=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n1)
+          VERSION_CODE=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -n1)
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          TAG="v${VERSION_NAME}-build${GITHUB_RUN_NUMBER}"
+          APK_SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n1)
+          APK_OUT="melon-voice-${VERSION_NAME}-debug.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          gh release create "$TAG" "$APK_OUT" \
+            --target "$GITHUB_SHA" \
+            --title "Melon Voice ${VERSION_NAME} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Debug APK built from ${SHORT_SHA} (versionCode ${VERSION_CODE}). On your Android phone, download ${APK_OUT} below and open it to install. You may need to allow installs from your browser or file manager the first time." \
+            --latest
